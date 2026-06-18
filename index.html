@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Class 10 Science Quiz</title>
+
+<style>
+body{
+  font-family:Arial;
+  background:#e8f4ff;
+  text-align:center;
+  padding:20px;
+}
+.box{
+  background:white;
+  max-width:600px;
+  margin:auto;
+  padding:20px;
+  border-radius:15px;
+  box-shadow:0 0 10px gray;
+}
+button{
+  width:100%;
+  padding:12px;
+  margin:10px 0;
+  font-size:16px;
+  border:none;
+  border-radius:10px;
+  background:#2196F3;
+  color:white;
+}
+#timer{
+  color:red;
+  font-size:20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+  <h1>🔬 Class 10 Science Quiz</h1>
+
+  <h3 id="timer">Time: 30</h3>
+  <h2 id="question"></h2>
+  <div id="options"></div>
+  <h3 id="score">Score: 0</h3>
+</div>
+
+<script>
+
+const quiz = [
+{
+q:"Photosynthesis ke liye kaunsi gas zaroori hai?",
+options:["Oxygen","Nitrogen","Carbon Dioxide","Hydrogen"],
+answer:"Carbon Dioxide"
+},
+{
+q:"Human heart me kitne chambers hote hain?",
+options:["2","3","4","5"],
+answer:"4"
+},
+{
+q:"Electric current ki SI unit kya hai?",
+options:["Volt","Watt","Ampere","Ohm"],
+answer:"Ampere"
+},
+{
+q:"Newton ka First Law kis se related hai?",
+options:["Gravity","Inertia","Energy","Light"],
+answer:"Inertia"
+},
+{
+q:"pH scale kitne se kitne tak hoti hai?",
+options:["0-14","0-7","1-10","5-15"],
+answer:"0-14"
+},
+{
+q:"Plants apna food kis process se banate hain?",
+options:["Digestion","Respiration","Photosynthesis","Excretion"],
+answer:"Photosynthesis"
+}
+];
+
+let current = 0;
+let score = 0;
+let time = 30;
+let interval;
+
+function loadQuestion(){
+
+  if(current === quiz.length){
+    document.querySelector(".box").innerHTML =
+      "<h1>🎉 Quiz Complete!</h1>" +
+      "<h2>Your Score: " + score +
+      "/" + quiz.length + "</h2>" +
+      "<button onclick='location.reload()'>Play Again</button>";
+    return;
+  }
+
+  document.getElementById("question").innerHTML =
+    quiz[current].q;
+
+  let html = "";
+
+  quiz[current].options.forEach(option=>{
+    html +=
+      `<button onclick="checkAnswer('${option}')">${option}</button>`;
+  });
+
+  document.getElementById("options").innerHTML = html;
+  document.getElementById("score").innerHTML =
+    "Score: " + score;
+
+  startTimer();
+}
+
+function startTimer(){
+
+  clearInterval(interval);
+  time = 30;
+
+  document.getElementById("timer").innerHTML =
+    "Time: " + time;
+
+  interval = setInterval(()=>{
+    time--;
+    document.getElementById("timer").innerHTML =
+      "Time: " + time;
+
+    if(time === 0){
+      clearInterval(interval);
+      current++;
+      loadQuestion();
+    }
+  },1000);
+}
+
+function checkAnswer(option){
+
+  clearInterval(interval);
+
+  if(option === quiz[current].answer){
+    score++;
+    alert("✅ Correct!");
+  }else{
+    alert("❌ Wrong! Correct answer: " +
+          quiz[current].answer);
+  }
+
+  current++;
+  loadQuestion();
+}
+
+loadQuestion();
+
+</script>
+
+</body>
+</html>
